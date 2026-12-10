@@ -1,0 +1,212 @@
+---
+title: "Jeu de ressource commune en économie"
+subtitle: "Théorie et expérimentation"
+author: ""
+institute: "CEE-M — Laboratoire d'Économie Expérimentale de Montpellier"
+lang: fr
+format:
+  revealjs:
+    theme: default
+    css: ceem-theme.css
+    slide-number: true
+    progress: true
+    navigation-mode: grid
+    controls: true
+    center: false
+    width: 1280
+    height: 720
+    embed-resources: true
+    output-file: index.html
+---
+
+# Le modèle de ressource commune
+
+## Le modèle de base
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.card}
+**Dynamique de la ressource**
+
+$$\dot{R}_t = \alpha - (1 - \gamma) E_t, \quad R_0 \text{ donné}$$
+
+* $R_t$ : stock de ressource (aquifère)
+* $E_t \ge 0$ : taux d'extraction à l'instant $t$
+* $\alpha > 0$ : recharge naturelle exogène
+* $\gamma \in [0, 1]$ : coefficient de retour (infiltration)
+:::
+:::
+
+::: {.column width="50%"}
+::: {.card .primary}
+**Bénéfices et coûts instantanés**
+
+* **Bénéfice** (demande linéaire $E_t = g - kP$) :
+  $$B(E_t) = \frac{g}{k} E_t - \frac{1}{2k} E_t^2$$
+* **Coût unitaire** (décroissant avec le stock) :
+  $$C(R_t) = \max\{C_0 - C_1 R_t \,;\, 0\}$$
+* **Gain instantané :** $G(E_t, R_t) = B(E_t) - C(R_t)\, E_t$
+:::
+:::
+::::
+
+::: {.ref}
+Modèles de référence : Gisser & Sánchez (1980) ; Rubio & Casino (2001) ; Djiguemde et al. (2022) ; Davin et al. (2025).
+:::
+
+## Contrôle optimal (1 joueur)
+
+* **Programme du décideur unique** (taux d'actualisation $\rho \in (0,1)$) :
+  $$\max_{E_t \ge 0} \int_0^\infty G(E_t, R_t)\, e^{-\rho t}\, dt \quad \text{s.c.} \quad \dot{R}_t = \alpha - (1 - \gamma) E_t$$
+
+* **Sentier optimal & état stationnaire :** trajectoire monotone $(R_t^*, E_t^*)$ convergeant vers :
+  $$E_\infty^* = \frac{\alpha}{1 - \gamma}, \qquad R_\infty^* = \frac{-k C_1 \alpha + \rho(g - k C_0) - \rho \alpha (1 - \gamma)}{-k \rho C_1}$$
+
+::: {.highlight-box}
+**Horizon infini au laboratoire (méthode du gain de continuation) :** à tout instant $p \in [0, T]$,
+$$GP_p = \underbrace{\int_0^p e^{-\rho t} G(E_t, R_t)\, dt}_{\text{gains cumulés}} + \underbrace{\int_p^\infty e^{-\rho t} G(E_p, R_t)\, dt}_{\text{gain de long terme (à } E_p \text{ constant)}}$$
+:::
+
+::: {.ref}
+Gain final (au dernier instant $T$) : $GP_T = \int_0^T e^{-\rho t} G(E_t, R_t)\, dt + \int_T^\infty e^{-\rho t} G(E_T, R_t)\, dt$
+:::
+
+---
+
+## Interaction stratégique (2 joueurs)
+
+* **Programme de chaque joueur $i \in \{1, 2\}$ :**
+  $$\max_{E_{i,t} \ge 0} \int_0^\infty G(E_{i,t}, R_t)\, e^{-\rho t}\, dt \quad \text{s.c.} \quad \dot{R}_t = \alpha - (1 - \gamma) (E_{1,t} + E_{2,t})$$
+
+* **Équilibre de Nash (*feedback*) vs Optimum collectif :**
+  * **Externalité de pompage :** chaque joueur observe l'état $R_t$ à tout instant mais ignore le surcoût qu'il impose à l'autre en réduisant le stock.
+  * **Conséquence :** sur-extraction transitoire et stock de long terme plus faible ($R_\infty^{\text{FNE}} < R_\infty^{\text{OLNE}} < R_\infty^{\text{opt}}$) :
+    $$E_{1,\infty}^{\text{Nash}} + E_{2,\infty}^{\text{Nash}} = \frac{\alpha}{1 - \gamma}, \qquad R_\infty^{\text{FNE}} < R_\infty^{\text{opt}}$$
+
+::: {.highlight-box}
+**Enjeu comportemental :** Les binômes convergent-ils vers l'équilibre de Nash (tragédie des communs) ou parviennent-ils à **coopérer** vers l'optimum collectif ?
+:::
+
+## Trajectoires théoriques (2 joueurs)
+
+![](img/trajectoires_equilibre.png){.nostretch width="90%" fig-align="center"}
+
+::: {.ref}
+Simulation sur les paramètres calibrés de Davin et al. (2025), étendus à $N=2$ joueurs symétriques ($R_0 = 700$, $\alpha = 3{,}6$, $\rho = 0{,}01$).
+:::
+
+
+# Les questions de recherche
+
+## Écarts aux sentiers optimaux
+
+* **Le benchmark théorique :** Le contrôle optimal définit la trajectoire d'extraction maximisant le bien-être intertemporel sous contrainte hydrogéologique.
+* **Les questions empiriques :**
+  * Les décideurs suivent-ils le sentier optimal ou observe-t-on une **sur-extraction précoce** ?
+  * Quel est le poids de la **myopie** (préférence pour le présent) face à l'épuisement progressif de la ressource ?
+  * Les agents anticipent-ils correctement la rétroaction négative (baisse du stock $\Rightarrow$ hausse du coût de pompage) ?
+
+---
+
+## Réaction face aux chocs exogènes
+
+* **Choc hydrologique étudié au laboratoire :**
+  * À une date donnée (**22 s** : choc proche du début, ou **66 s** : choc plus éloigné), la recharge naturelle $\alpha$ est **divisée par deux** à chaque instant ($\alpha \to \alpha/2$).
+* **Comportements testés :**
+  * **Inertie comportementale :** Retard d'ajustement des prélèvements malgré la baisse soudaine de la recharge.
+  * **Sur-réaction ou panique :** Extraction accélérée avant que la ressource ne se dégrade davantage.
+
+::: {.ref}
+Note : Les chocs économiques (hausse du coût énergétique du pompage, variation des rendements) n'ont pas encore été étudiés expérimentalement, mais constituent une extension naturelle.
+:::
+
+---
+
+## Seuils d'irréversibilité (*Tipping Points*)
+
+* **Seuils critiques étudiés au laboratoire :**
+  * Comparaison de deux niveaux de seuil de stock : un seuil **élevé ($R = 650$)** et un seuil **faible ($R = 450$)**.
+* **Comportements testés :**
+  * **Effet de précaution :** Freinage des prélèvements à l'approche du seuil ?
+  * **Fatalisme :** Accélération des prélèvements quand le seuil semble inévitable ?
+
+:::{.ref}
+Note : Extension à venir pour étudier l'effet d'incertitude, c'est-à-dire comment réagit-on quand la position exacte du seuil est inconnue ?
+:::
+
+
+# Economie comportementale et expérimentale
+
+## Économie comportementale
+
+* **Au-delà de l'agent parfaitement rationnel :** Étudier comment les individus arbitrent face au temps, au risque et à la complexité.
+
+* **Mécanismes clés pour la gestion d'une ressource :**
+  * **Préférence pour le présent (myopie) :** Tendance à sur-extraire aujourd'hui en sous-pondérant les coûts futurs (salinisation, rabattement).
+  * **Perception du risque et de l'incertitude :** Aversion aux pertes, sous-estimation des événements rares ou réactions contrastées face à un seuil incertain.
+  * **Rationalité limitée :** Difficulté à anticiper les dynamiques non linéaires et les rétroactions, générant inertie ou sur-réaction.
+
+* **Articulation :** L'économie comportementale **modélise ces écarts** à l'optimum ; l'économie expérimentale permet de les **tester en laboratoire**.
+
+---
+
+## Economie expérimentale ?
+
+* Des participants prennent des décisions dans un **environnement contrôlé** (contexte/instructions, interactions, répétitions, gains associés aux décisions etc.).
+
+* Les décisions prises pendant l'expérience déterminent directement la **rémunération monétaire réelle** reçue à la fin ⇒ préférences révélées plutôt que déclarées.
+
+* Différents formats complémentaires : expériences en **laboratoire** (contrôle maximal, ex. LEEM), **sur le terrain** (acteurs réels en contexte) ou **en ligne** (échantillons larges et diversifiés).
+
+![](img/leem.png){.nostretch width="60%" fig-align="center"}
+
+---
+
+## Jeu de ressource commune en laboratoire
+
+![](img/extraction_2.png){.nostretch width="90%" fig-align="center"}
+
+---
+
+## Synthèse des résultats : Baseline, Choc et Seuil
+
+:::: {.columns style="font-size: 0.65em; gap: 0.8em;"}
+::: {.column width="33.3%"}
+::: {.card style="padding: 0.55em 0.8em; margin: 0.2em 0;"}
+**1. Baseline**
+
+* **Solo ($N=1$, $n=68$) :** proche de l'optimum ($R_{300}=547$, méd. $607$ vs $R^{OS}=627$) ; efficience **57,6 %** (80 % si gains $>0$).
+* **Paires ($N=2$, 34 paires) :** **tragédie des communs** ($R_{300}=281$ vs $R^{OS}=590$, $R^{OL}=447$) ; efficience **62,6 %**.
+:::
+:::
+
+::: {.column width="33.3%"}
+::: {.card .primary style="padding: 0.55em 0.8em; margin: 0.2em 0;"}
+**2. Choc de ressource ($t = 66$)**
+
+*Recharge $\alpha : 3{,}6 \to 1{,}8$ ($n=46$, 23 paires).*
+
+* **Pas d'anticipation :** avant $t=66$, extraction = baseline ($p=0{,}29$ / $0{,}61$).
+* **Adaptation *ex post* :** forte baisse après $t=66$ ($N=1$ : $2{,}54$ vs $3{,}65$ ; $N=2$ : $2{,}81$ vs $4{,}30$, $p<0{,}001$).
+* **Stock & efficience :** $N=1$ rejoint l'optimum ($R_{300}=427$ vs $410$) ; $N=2$ tombe au niveau myope ($231$ vs $230$). Efficience : **69,8 %** / **72,9 %**.
+:::
+:::
+
+::: {.column width="33.3%"}
+::: {.card .green style="padding: 0.55em 0.8em; margin: 0.2em 0;"}
+**3. Seuil d'irréversibilité (450 & 650)**
+
+*Chute à $R=0$ (gain LT $=0$) si $R_t \le \bar{R}$ ($n=200$).*
+
+* **T450 (« menace vertueuse ») :** **meilleure efficience** en solo (**74,9 %**) et paires (**75,5 %**) ; effondrements : 24 % ($N=1$), 34 % ($N=2$).
+* **Survivants :** stock maintenu *au-dessus* de l'optimum.
+* **T650 (compétition) :** effondrements de 32 % ($N=1$) à **58 %** ($N=2$) (*use it or lose it*) ; efficience **64,9 %**.
+:::
+:::
+::::
+
+::: {.highlight-box style="font-size: 0.68em; padding: 0.45em 0.8em; margin-top: 0.25em;"}
+Face à un choc daté, les sujets réagissent *ex post* sans anticiper ; un seuil calibré (T450) discipline et améliore l'efficience, tandis qu'un seuil trop strict (T650) précipite l'effondrement sous compétition.
+:::
+
+
